@@ -94,9 +94,9 @@ class EnteringQueueTest {
         customer.start();
 
         // TODO#3-13 producer 또는 consumer 실행 중이라면 대기합니다. yield()를 이용해서 구현하세요.
-        do {
+        while (producer.isAlive() || customer.isAlive()) {
             Thread.yield();
-        } while (producer.isAlive() || customer.isAlive());
+        }
 
         int actual = enteringQueue.getQueueSize();
         Assertions.assertEquals(100,actual);
