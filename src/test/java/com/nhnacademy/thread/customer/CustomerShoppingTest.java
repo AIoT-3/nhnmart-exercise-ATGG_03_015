@@ -37,7 +37,7 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 
 @Slf4j
-public class CustomerShoppingTest {
+class CustomerShoppingTest {
 
     EnteringQueue enteringQueue;
     ProductService productService;
@@ -90,7 +90,7 @@ public class CustomerShoppingTest {
     void shopping() throws InvocationTargetException, IllegalAccessException {
 
         CartLocal.initialize(new Customer(1L,"NHN아카데미1",100_0000));
-        CartLocal.getCart().tryAddItem(new CartItem(1L,1));
+        CartLocal.getCart();
 
         Optional<Method> methodOptional = ReflectionUtils.findMethod(CustomerShoppingHandler.class,"shopping");
 
@@ -99,7 +99,7 @@ public class CustomerShoppingTest {
         }
 
         methodOptional.get().setAccessible(true);
-        // methodOptional.get().invoke(customerShoppingHandler);
+        methodOptional.get().invoke(customerShoppingHandler);
 
         // 쇼핑 후 장바구니에 제품이 담긴다.
         log.debug("cart item size : {} ", CartLocal.getCart().getCartItems().size());
@@ -108,7 +108,7 @@ public class CustomerShoppingTest {
         Assertions.assertTrue(CartLocal.getCart().getCartItems().size() > 0);
 
         // 제품을 들어서 카트에 담는다. -> 즉 제품의 수량 감소
-        // Mockito.verify(productService,Mockito.atLeast(1)).pickProduct(anyLong(),anyInt());
+        Mockito.verify(productService,Mockito.atLeast(1)).pickProduct(anyLong(),anyInt());
 
     }
 
@@ -130,7 +130,7 @@ public class CustomerShoppingTest {
         }
 
         methodOptional.get().setAccessible(true);
-        // methodOptional.get().invoke(customerShoppingHandler);
+        methodOptional.get().invoke(customerShoppingHandler);
 
         Optional<CartItem> productOptional = CartLocal.getCart().getCartItems().stream()
                 .filter(o->o.getProductId()==1L)
@@ -141,6 +141,6 @@ public class CustomerShoppingTest {
         Assertions.assertEquals(5,productOptional.get().getQuantity());
 
         // 제품을 들어서 카트에 담는다. -> 즉 제품의 수량 감소, pickProduct()를 최소 1회 이상 실행하는지 검증합니다.
-        // Mockito.verify(productService,Mockito.atLeast(1)).pickProduct(anyLong(),anyInt());
+        Mockito.verify(productService,Mockito.atLeast(1)).pickProduct(anyLong(),anyInt());
     }
 }
