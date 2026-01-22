@@ -39,5 +39,12 @@ public class CsvProductParserFailTest {
             }
         */
 
+        ProductParser productParser = new CsvProductParser(this.getClass()
+                .getClassLoader()
+                .getResourceAsStream("product_data_fail.csv")
+        );
+
+        Assertions.assertThrows(CsvParsingException.class, productParser::parse);
+
     }
 }
