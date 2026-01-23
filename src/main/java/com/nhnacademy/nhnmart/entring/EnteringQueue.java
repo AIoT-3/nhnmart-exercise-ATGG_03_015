@@ -85,7 +85,7 @@ public class EnteringQueue {
     }
 
     // TODO#3-8 queue size를 반환합니다.
-    public int getQueueSize(){
+    public synchronized int getQueueSize(){
         return queue.size();
     }
 
