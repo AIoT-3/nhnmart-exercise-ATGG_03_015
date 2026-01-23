@@ -17,6 +17,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.util.LinkedList;
 import java.util.Queue;
+import java.util.concurrent.ArrayBlockingQueue;
 
 /**
  * NHNMart 입장 대기열을 구현합니다.
@@ -45,7 +46,7 @@ public class EnteringQueue {
 
         // TODO#3-3 capacity와 queue를 초기화합니다.
         this.capacity = capacity;
-        this.queue = new LinkedList<>();
+        this.queue = new ArrayBlockingQueue<>(capacity);
     }
 
     public synchronized void addCustomer(Customer customer){
