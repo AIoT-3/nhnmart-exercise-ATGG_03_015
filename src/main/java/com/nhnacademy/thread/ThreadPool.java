@@ -57,7 +57,7 @@ public class ThreadPool {
         // TODO#8-1-5 poolSize, runnable, threadList 초기화
         this.poolSize = poolSize;
         this.runnable = runnable;
-        this.threadList = new ArrayList<>();
+        this.threadList = new ArrayList<>(poolSize);
 
         createThread();
     }
