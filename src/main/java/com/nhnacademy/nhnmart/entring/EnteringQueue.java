@@ -46,14 +46,14 @@ public class EnteringQueue {
 
         // TODO#3-3 capacity와 queue를 초기화합니다.
         this.capacity = capacity;
-        this.queue = new ArrayBlockingQueue<>(capacity);
+        this.queue = new LinkedList<>();
     }
 
     public synchronized void addCustomer(Customer customer){
         /* TODO#3-4 대기열에 고객을 추가하는 메서드를 구현합니다.
            - queue.size() >= capacity이면 대기할 수 있도록 구현합니다.
         */
-        if (queue.size() >= capacity) {
+        while (queue.size() >= capacity) {
             try {
                 wait();
             } catch (InterruptedException e) {
@@ -68,7 +68,7 @@ public class EnteringQueue {
 
     public synchronized Customer getCustomer(){
         // TODO#3-6 queue가 비어 있다면 대기합니다.
-        if (queue.isEmpty()) {
+        while (queue.isEmpty()) {
             try {
                 wait();
             } catch (InterruptedException e) {
