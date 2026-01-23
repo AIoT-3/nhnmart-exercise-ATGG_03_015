@@ -126,7 +126,7 @@ public class Product {
     // TODO#6-1-12 hashCode를 구현합니다.
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(id, item, maker, specification, unit, price, quantity);
     }
 
     @Override
